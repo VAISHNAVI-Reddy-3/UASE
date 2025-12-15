@@ -1,0 +1,32 @@
+package utility;
+
+import java.nio.file.*;
+import java.nio.charset.StandardCharsets;
+import java.io.*;
+import java.util.*;
+
+public class FileUtils {
+
+    // =============================================
+    // READ FILE as UTF-8
+    // =============================================
+    public static List<String> read(String path) throws IOException {
+        return Files.readAllLines(Paths.get(path), StandardCharsets.UTF_8);
+    }
+
+    // =============================================
+    // WRITE FILE as UTF-8 (fixes weird characters)
+    // =============================================
+    public static void write(String path, List<String> lines) throws IOException {
+
+        Path p = Paths.get(path);
+
+        // Create folder if missing
+        if (p.getParent() != null && !Files.exists(p.getParent())) {
+            Files.createDirectories(p.getParent());
+        }
+
+        // Write using UTF-8 to avoid strange characters (♦♣♥☻ etc.)
+        Files.write(p, lines, StandardCharsets.UTF_8);
+    }
+}

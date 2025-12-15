@@ -1,0 +1,15 @@
+package policy;
+
+import model.Applicant;
+import java.util.*;
+import java.util.stream.Collectors;
+
+public class QuotaPolicy implements ScoringPolicy {
+
+    private Map<String, Integer> quotas;
+
+    public QuotaPolicy(Map<String, Integer> quotas) {
+        this.quotas = quotas;
+    }
+
+    c
